@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- Forteller nettleseren at dette er et HTML5-dokument -->
+<html lang="no">
+<!-- Starter HTML-dokumentet og setter språket til norsk -->
+
+<head>
+    <!-- Innhold som ikke vises direkte på siden, som metadata, tittel og stilark -->
+    
+    <meta charset="UTF-8">
+    <!-- Setter tegnsettet til UTF-8 slik at spesialtegn vises korrekt -->
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Kontrollerer hvordan siden skaleres på ulike enheter. 
+         Her settes bredden til 1024px, høyden til 768px og zoom til 100% ved start -->
+    
+    <link rel="stylesheet" href="rom3.css">
+    <!-- Kobler til et eksternt CSS-stilark for å style siden -->
+    
+    <title></title>
+    <!-- Tittelen som vises i nettleserfanen -->
+</head>
+
+<!-- Kim, kandidatnummer 39 skrev denne siden -->
+
+<body>
+  <!-- Starter selve innholdet som vises på nettsiden -->
+
+  <input type="checkbox" id="kabelToggle" class="skjultBoks">
+  <!-- En skjult checkbox som brukes for interaktivitet -->
+
+  <div class="beholder">
+    <!-- En overordnet beholder for alt innholdet på siden -->
+
+    <div class="escapeRoom3">
+      <!-- Hovedseksjon for Escape Room 3, som holder alle elementene i dette rommet -->
+
+      <a href="rom4.html" class="gåVidereKnapp">GÅ VIDERE</a>
+      <!-- En knapp/lenke som tar spilleren videre til neste side -->
+
+      <img src="Bilder/dørGang.png" class="bakgrunn">
+      <!-- Bakgrunnsbilde for rommet KILDE:https://www.vecteezy.com/vector-art/9519593-3d-realistic-vector-illustration-banner-sci-fi-sliding-spaceship-metal-doors-with-neon-lightning -->
+
+      <div class="sikringsBoks">
+        <!-- Seksjon som representerer sikringsboksen -->
+
+        <div class="tilkoblingsPunkt1"> </div>
+        <div class="tilkoblingsPunkt2"> </div>
+        <!-- Kontaktpunkter i sikringsboksen, for visuell interaksjon -->
+
+        <label for="kabelToggle" class="lillaLedning"></label>
+        <!-- Den riktige ledningen som kan interageres med via checkboxen -->
+
+        <a href="rom2.html" class="rødLedning"></a>
+        <a href="rom2.html" class="blåLedning"></a>
+        <!-- Feil ledninger som sender spilleren til "feilside" ved klikk -->
+      </div>
+
+      <div class="dørSeksjon">
+        <!-- Seksjon for døren -->
+
+        <div class="dørHøyre" id="dørHøyre"> </div>
+        <div class="dørVenstre" id="dørVenstre"> </div>
+        <!-- Dørfløyene, animert via CSS -->
+      </div>
+
+      <div class="buddyHint">
+        <img src="Bilder/buddyWholeBody.png" class="buddy">
+        <!-- Venn eller hint-karakter som gir hint til spilleren -->
+      </div>
+
+      <div class="hintBoks">
+        <!-- Seksjon for hintmeldinger -->
+
+        <img src="Bilder/speechBubble.png" class="snakkeBoble">
+        <!-- Snakkeboble bak hintteksten KILDE:https://www.freeiconspng.com/img/15303 -->
+
+        <div class="hintTekst">
+          Den riktige ledningen er kombinert av 2 farger som du ser på skjermen.
+        </div>
+        <!-- Selve hintet til spilleren -->
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
+<!-- Diverse Kilder:https://www.vecteezy.com/png/71956014-red-neon-glow-horizontal-line-digital-divider-element
+ -->

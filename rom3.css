@@ -1,0 +1,243 @@
+/* Kim, kandidatnummer 39 skrev denne siden */
+
+body {
+  background-color: black; /* Setter bakgrunnsfargen på hele siden til svart */
+  margin: 0%; /* Fjerner standardmargene på siden, slik at innholdet fyller hele vinduet */
+}
+
+.boholder {
+  display: flex; /* Bruker Flexbox for å enklere sentrere innhold */
+  justify-content: center; /* Sentrerer innhold horisontalt */
+  align-items: center; /* Sentrerer innhold vertikalt */
+  height: 100vh; /* Setter høyden til 100% av viewport-høyden (hele synlige vinduet) */
+  width: 100vw; /* Setter bredden til 100% av viewport-bredden */
+}
+
+.escapeRoom3 {
+  position: relative; /* Gjør det mulig å bruke absolutt posisjonering på barn-elementer i denne beholderen */
+  width: 100vw; /* Full bredde av viewport */
+  height: 100vh; /* Full høyde av viewport */
+  overflow: hidden; /* Skjuler alt innhold som går utenfor containeren */
+}
+
+.bakgrunn {
+  width: 100%; /* Bildet fyller hele bredden til containeren */
+  height: 100%; /* Bildet fyller hele høyden til containeren */
+  object-fit: cover; /* Bildet skaleres og beskår for å dekke hele containeren uten å endre proporsjonene */
+}
+
+.sikringsBoks {
+  width: 250px; /* Setter bredden på sikringsboksen */
+  height: 250px; /* Setter høyden på sikringsboksen */
+  background-color: rgb(147, 147, 147); /* Grå bakgrunnsfarge for boksen */
+  border-radius: 5px; /* Runde hjørner med 5px radius */
+  border: 20px solid rgb(73, 73, 73); /* Tykk, mørk grå ramme rundt boksen */
+  position: absolute; /* Plasseres absolutt i forhold til nærmeste posisjonerte parent (escapeRoom3) */
+  top: 70%; /* Plassering fra toppen av parent-containeren */
+  left: 80%; /* Plassering fra venstre side av parent-containeren */
+  transform: translate(-50%, -50%); /* Flytter boksen slik at midten av boksen blir på posisjon (top, left) */
+}
+
+.tilkoblingsPunkt1 {
+  width: 20px; 
+  height: 250px; 
+  background-color: rgb(104, 104, 104); /* Litt mørkere grå farge for kontrast */
+}
+
+.tilkoblingsPunkt2 {
+  width: 20px; /* Smal vertikal stripe som representerer tilkoblingspunkt */
+  height: 250px; /* Samme høyde som sikringsboksen */
+  background-color: rgb(104, 104, 104); /* Litt mørkere grå farge */
+  position: absolute; /* Absolutt posisjonert i forhold til parent (sikringsBoks) */
+  top: 0%; 
+  right: 0%; 
+}
+
+.lillaLedning {
+  width: 210px; 
+  height: 8px; 
+  background-color: purple; /* Fargen på ledningen */
+  position: absolute; /* Absolutt posisjonering i forhold til parent container */
+  top: 50%; 
+  left: 20px; 
+}
+
+.skjultBoks {
+  display: none; /* Skjuler elementet fra visning (brukes typisk for checkboxen) */
+}
+
+/* Når checkboxen med id "kabelToggle" er huket av, påvirkes elementene nedenfor */
+#kabelToggle:checked ~ .beholder .escapeRoom3 .lillaLedning {
+    pointer-events: none; /* Deaktiverer klikk på den riktige ledningen etter at den er valgt */
+}
+
+#kabelToggle:checked ~ .beholder .escapeRoom3 .dørVenstre {
+  transform: translate(calc(-50% - 300px), -50%); /* Flytter venstre dør ut til venstre */
+  transition: transform 1.5s ease; /* Animasjon på døren som varer 1,5 sek */
+}
+
+#kabelToggle:checked ~ .beholder .escapeRoom3 .dørHøyre {
+  transform: translate(calc(50% + 300px), -50%); /* Flytter høyre dør ut til høyre */
+  transition: transform 1.5s ease; /* Animasjon på døren som varer 1,5 sek */
+}
+
+.rødLedning, .blåLedning {
+  display: block; /* Gjør ledningene synlige som blokkelementer */
+  width: 210px; 
+  height: 8px; 
+}
+
+/* Rød Ledning */
+.rødLedning {
+  background-color: red; 
+  position: absolute; 
+  top: 20%; 
+  left: 20px; 
+}
+
+.blåLedning {
+  background-color: blue; /* Fargen på feil-ledningen */
+  position: absolute; 
+  top: 80%; 
+  left: 20px; 
+}
+
+/* Hover-effekt på alle ledningene */
+.rødLedning:hover, .blåLedning:hover, .lillaLedning:hover {
+  cursor: pointer; /* Endrer musepekeren til hånd når man holder over ledningen */
+  opacity: 0.6; /* Gjør ledningen litt gjennomsiktig når man holder over */
+}
+
+.dørHøyre {
+  position: absolute; 
+  top: 48%; 
+  right: 37%; 
+  transform: translate(50%, -50%); 
+  width: 400px; 
+  height: 500px; 
+  background-color: rgb(105, 105, 105); 
+  border: 5px solid black; /* Svart ramme rundt døren */
+  z-index: -1; /* Plasserer døren bak andre elementer som har høyere z-index */
+}
+
+/* Dette innholder det samme som .dørHøyre bare at denne er plassert på venstre side */
+.dørVenstre {
+  position: absolute;
+  top: 48%;
+  left: 40%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  height: 500px;
+  background-color: rgb(105, 105, 105);
+  border: 5px solid black;
+  z-index: -1;
+}
+
+
+.gåVidereKnapp {
+  position: absolute; 
+  bottom: 52%; 
+  left: 50%; 
+  transform: translate(-50%, 50%); 
+  width: 20vw; /* Bredden på knappen, relativt til viewport-bredden */
+  height: 40vh; /* Høyden på knappen, relativt til viewport-høyden */
+  background-color: black; 
+  color: white; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  text-decoration: none; 
+  opacity: 0; 
+  pointer-events: none; /* Knappen kan ikke klikkes før den blir aktivert */
+  font-size: 20px; /* Størrelse på teksten */
+  z-index: 10; /* Sørger for at knappen ligger foran andre elementer */
+  transition: ease-in 0.5s; /* Animasjonseffekt ved endring av egenskaper */
+  transition-delay: 0.5s; /* Forsinkelse før animasjonen starter */
+  border-radius: 60px; /*Radius rundt slik at den skal se estetisk penere ut */
+}
+
+/* Når riktig ledning er valgt (checkboxen huket av) */
+#kabelToggle:checked ~ .beholder .escapeRoom3 .gåVidereKnapp {
+  opacity: 1; /* Gjør knappen synlig */
+  pointer-events: auto; /* Gjør knappen klikkbar */
+}
+
+
+@keyframes skliInn {
+  from {
+    transform: translateX(-300px); /* Starter 300px til venstre for slutposisjon */
+    opacity: 0; /* Starter usynlig */
+  }
+  to {
+    transform: translateX(0); /* Sluttposisjon på X-aksen, dvs. normal plassering */
+    opacity: 1; /* Blir synlig */
+  }
+}
+/* Dette definerer en animasjon som får elementet til å "skli inn" fra venstre og bli synlig */
+
+.buddy {
+  position: absolute; 
+  bottom: -10%; 
+  left: 5%; 
+  width: 250px; 
+  height: auto; 
+  opacity: 0; 
+  background-color: transparent; 
+  animation-name: skliInn; 
+  animation-delay: 30s; 
+  animation-duration: 1s; /* Animasjonen varer i 1 sekund */
+  animation-fill-mode: forwards; /* Elementet beholder sin endelige posisjon og stil etter animasjonen */
+  animation-timing-function: linear; /* Animasjonen skjer jevnt fra start til slutt */
+}
+/* Dette gjør at buddy-karakteren "glir inn" på skjermen etter 30 sekunder, og blir synlig */
+
+@keyframes fadeInn {
+  from {
+    opacity: 0; /* Starter usynlig */
+    width: 0; /* Starter med bredde 0 */
+  }
+  to {
+    opacity: 1; /* Blir fullt synlig */
+    scale: 1; /* Skalerer opp til normal størrelse */
+  }
+}
+/* Definerer en animasjon som "fader inn" elementet og gjør det synlig */
+
+.hintBoks {
+  position: absolute; 
+  top: 55%; 
+  left: 17%; 
+  width: 250px; 
+  display: inline-block; /* Blokk som beholder inline-egenskaper */
+  z-index: 20; 
+  opacity: 0; /* Starter usynlig */
+  animation-name: fadeInn; /* Kobler til fadeInn-animasjonen */
+  animation-duration: 1s; /* Animasjonen varer i 1 sekund */
+  animation-delay: 32s; /* Starter 32 sekunder etter siden lastes */
+  animation-fill-mode: forwards; /* Elementet beholder endelig stil etter animasjonen */
+  animation-timing-function: ease-in; /* Starter langsomt og akselererer */
+}
+
+.hintBoks .snakkeBoble {
+  width: 100%; 
+  height: auto; 
+  display: block; /* Vis som blokk-element */
+}
+
+.hintBoks .hintTekst {
+  position: absolute; 
+  top: 34%; 
+  left: 50%; 
+  opacity: 0; 
+  transform: translate(-50%, -50%); 
+  color: black; /* Tekstfarge */
+  font-size: 18px; /* Tekststørrelse */
+  z-index: 21; /* Ligger foran snakkeboblen */
+  text-align: center; /* Teksten er sentrert */
+  animation-name: fadeInn; /* Bruker samme fadeInn-animasjon */
+  animation-duration: 1s; /* Animasjonen varer 1 sekund */
+  animation-delay: 33s; /* Starter 1 sekund etter hintboksen (32s vs 33s) */
+  animation-fill-mode: forwards; /* Teksten forblir synlig etter animasjonen */
+  animation-timing-function: ease-in; /* Starter langsomt og akselererer */
+}
+

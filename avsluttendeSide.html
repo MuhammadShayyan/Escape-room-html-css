@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+
+<html lang="no">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="avsluttendeSide.css">
+     <title>Escape room - avslutning </title>
+</head>
+
+<!-- Izzeddin, kandidatnummer 449 skrev denne siden -->
+
+<body>
+    <!-- en hovedcontainer som sentrerer alt på skjermen rundt - gjør det lettere å holde styr på ting -->
+    <div class="hovedContainer">
+<!-- container som inneholder bakgrunnsbilde og alt av interaktive elementer -->
+    <div class="bildeContainer">
+<!-- robotfiguren buddy som skal ligge nede til venstre -->
+        <div class="robot">
+            <img src="bilder/buddyHalfBody.png" alt="robot" class="robotBilde"> <!--Bilde generert av Canva AI-->
+        </div>
+<!-- snakkeboble over buddy som skal inneholde instrukser og hint -->
+            <div class="snakkeBoble"> 
+                <img src="bilder/hvitBoble.png" alt="snakkeboble" class="hintBoble"> <!--Snakkeboble funnet her: https://www.shutterstock.com/nb/image-vector/vector-white-blank-paper-speech-bubble-2132671423-->
+<!-- tekst inne i boblen med hint og velkomst -->
+                <div class="hintTekst">
+                    <p>Velkommen! Dette er datsentralen. her finner du hoveddataen som styrer fabrikken.</p>
+                    <p>Velg riktig knapp under virusskjermen for å vinne! 6 farger, 1 riktig valg!🎊</p>
+                    <p>Hint: Hvem skal til VM?</p>
+<!-- norge flagget i en egen p-tagg for å hovre som en ekstra hint -->
+                    <p id="norskFlagg"> 🇳🇴 </p>
+                </div>
+            
+
+
+        </div>
+<!-- grtulasjonsmelding når riktig knapp trykkes på -->
+        <div class="gratulasjon" id="grattis"> 
+
+            <h1>Gratulerer, du vant!!&#127881;</h1>
+
+        </div> 
+<!-- lenke hver knapp til hver nettside utenom knapp 4 som legger frem gratulasjonsmelding-->
+        <a href="rom1.html" class="knapp1"></a>
+        <a href="rom2.html" class="knapp2"></a>
+        <a href="rom3.html" class="knapp3"></a>
+        <a href="#grattis" class="knapp4"></a> <!-- riktige knappen -->
+        <a href="rom4.html" class="knapp5"></a>
+        <a href="index.html" class="knapp6"></a>
+
+    </div>
+
+    </div>
+
+
+</body>
+
+</html>

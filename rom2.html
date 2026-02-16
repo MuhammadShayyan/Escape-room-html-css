@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eksamen Escape Room Rom 2</title>
+    <link rel="stylesheet" href="rom2.css">
+</head>
+
+<!-- Lucas, kandidatnummer 349 skrev denne siden -->
+
+<body>
+    <input type="checkbox" id="strom">
+
+    <div class="maskin">
+        <!-- Kontrollpanel med 5 spaker. -->
+        <div class="kontrollPanel">
+            <div class="spakerRad">
+                <div class="spakBeholder">
+                    <div class="spakSymbol">⏸</div>
+                    <input type="checkbox" id="spak1">
+                    <label for="spak1">
+                        <div class="spakBase">
+                            <div class="spakHandtak"></div>
+                        </div>
+                    </label>
+                </div>
+                <div class="spakBeholder">
+                    <div class="spakSymbol">⏪︎</div>
+                    <input type="checkbox" id="spak2">
+                    <label for="spak2">
+                        <div class="spakBase">
+                            <div class="spakHandtak"></div>
+                        </div>
+                    </label>
+                </div>
+                <div class="spakBeholder">
+                    <div class="spakSymbol">⏩︎</div>
+                    <input type="checkbox" id="spak3">
+                    <label for="spak3">
+                        <div class="spakBase">
+                            <div class="spakHandtak"></div>
+                        </div>
+                    </label>
+                </div>
+                <div class="spakBeholder">
+                    <div class="spakSymbol">▲</div>
+                    <input type="checkbox" id="spak4">
+                    <label for="spak4">
+                        <div class="spakBase">
+                            <div class="spakHandtak"></div>
+                        </div>
+                    </label>
+                </div>
+                <div class="spakBeholder">
+                    <div class="spakSymbol">▼</div>
+                    <input type="checkbox" id="spak5">
+                    <label for="spak5">
+                        <div class="spakBase">
+                            <div class="spakHandtak"></div>
+                        </div>
+                    </label>
+                </div>
+            </div>
+            <div class="instruksjon">Kontroller</div>
+        </div>
+
+        <!-- Skjerm -->
+        <div class="blaSkjerm"></div>
+
+        <!-- Snakkeboble -->
+        <div class="tekstBoble">
+            <p>Velkommen til fabrikkens produksjonslinje! Vi må stoppe produksjonen av onde roboter. Finn en måte å skru av maskinen og beveg deg videre.</p>
+        </div>
+
+        <!-- Hint -->
+        <div class="hintBoble">
+            <p>Hint: Svenskeknappen</p>
+        </div>
+
+        <!-- Kontakt -->
+        <div class="stromSystem">
+            <div class="uttak">
+                <div class="uttakHull">
+                    <div class="hull"></div>
+                    <div class="hull"></div>
+                </div>
+            </div>
+            
+            <label for="strom" class="kontaktBeholder">
+                <div class="kontakt">
+                    <div class="pinne"></div>
+                    <div class="pinne"></div>
+                </div>
+            </label>
+        </div>
+         <!-- Utgangsdør (vises kun når maskinen er av) -->
+        <a href="rom3.html" class="utgangsDor">
+            <div class="dorTekst">Neste Rom →</div>
+        </a>
+    </div>
+</body>
+</html>

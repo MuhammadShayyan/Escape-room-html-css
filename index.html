@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Escape Anlegg</title>
+    <link rel="stylesheet" type="text/css" href="index.css">
+</head>
+
+<!-- Oliver, kandidatnummer 342 skrev denne siden -->
+
+<body>
+    <header class="toppMeny">
+        <h1 class="logoTittel">Robot Escape Room</h1>
+
+        <!-- GRUPPEKOBLING: endret filnavn til riktig rom -->
+        <nav class="navigasjonMeny">
+            <a href="index.html" class="aktivSide">Hovedside</a> |
+            <a href="rom1.html">Rom 1</a> |
+            <a href="rom2.html">Rom 2</a> |
+            <a href="rom3.html">Rom 3</a> |
+            <a href="rom4.html">Rom 4</a> |
+            <a href="avsluttendeSide.html">Rom 5</a>
+        </nav>
+    </header>
+
+    <main class="hovedInnhold">
+        <section class="introSeksjon">
+            <h2 class="overskrift">Stopp Roboten!</h2>
+            <p class="oppdragTekst">
+                "En robot-KI har tatt kontroll over anlegget og låst alle systemrom mens den prøver 
+                å oppgradere seg selv. Du må låse opp fem rom for å stoppe KI-en og redde verden!" 
+            </p>
+
+            <!-- LINK TIL FØRSTE ROM (STARTKNAPP) -->
+            <a href="rom1.html" class="startKnapp">START SPILLET</a>
+        </section>
+
+        <!-- ROBOT-FIGUR MED CSS -->
+        <section class="robotSeksjon">
+            <div class="robotFigur">
+                <div class="robotSirkel"></div>
+                <div class="robotAntenne"></div>
+
+                <div class="robotHode">
+                    <div class="robotOyre venstreOyre"></div>
+                    <div class="robotOyre hoyreOyre"></div>
+
+                    <div class="robotOye venstreOye"><span class="pupill"></span></div>
+                    <div class="robotOye hoyreOye"><span class="pupill"></span></div>
+
+                    <div class="robotMunn"></div>
+                </div>
+
+                <div class="robotHals">
+                    <div class="halsDel"></div>
+                    <div class="halsDel"></div>
+                    <div class="halsDel"></div>
+                </div>
+
+                <div class="robotKropp"></div>
+            </div>
+        </section>
+
+        <!-- MISSION-KORT MED BILDER, også linke til rommene -->
+        <section class="oppdragOversikt">
+            <h3 class="oppdragTittel">Systemrom du må åpne:</h3>
+
+            <div class="oppdragBeholder">
+
+            
+                <div class="oppdragKort">
+                    <a href="rom1.html">
+                        <img src="bilder/rom1Dor.png" alt="Dør-gåte" class="romBilde">
+                        <!-- Bilde funnet her: https://steamcommunity.com/sharedfiles/filedetails/?id=2979184898 -->
+                    </a>
+                </div>
+
+                <div class="oppdragKort">
+                    <a href="rom2.html">
+                        <img src="bilder/rom2Produksjon.png" alt="Produksjonslinje" class="romBilde">
+                        <!-- Bilde funnet her: https://gamever.io/knowledge-base/how-to-make-rails-in-minecraft -->
+                    </a>
+                </div>
+
+                <div class="oppdragKort">
+                    <a href="rom3.html">
+                        <img src="bilder/rom3Kabel.png" alt="Kabel-kutting" class="romBilde">
+                        <!-- Bilde funnet her: https://minecraft.fandom.com/wiki/Redstone_Dust -->
+                    </a>
+                </div>
+
+                <div class="oppdragKort">
+                    <a href="rom4.html">
+                        <img src="bilder/rom4Bok.png" alt="Bok-gåte" class="romBilde">
+                        <!-- Bilde funnet her: https://minecraft.fandom.com/wiki/Book -->
+                    </a>
+                </div>
+
+                <div class="oppdragKort">
+                    <a href="avsluttendeSide.html">
+                        <img src="bilder/rom5Virus.png" alt="Virus-opplasting" class="romBilde">
+                        <!-- Bilde funnet her: https://www.supersoluce.com/soluce/minecraft/fabrication-de-mecanismes -->
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bunnMeny">
+        <p>© 2025 - Robot Escape Room Gruppeprosjekt</p>
+    </footer>
+</body>
+</html>

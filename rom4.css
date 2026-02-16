@@ -1,0 +1,242 @@
+/* Shayyan, kandidatnummer 333 skrev denne siden */
+
+body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden; /* Dette gjør slik at det ikke blir mulig å scrolle opp og ned i nettsiden */
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+/* Hoved-container for hele siden som fyller skjermen */
+.pageContainerRom4 {
+    width: 100%;
+    height: 100vh;
+}
+
+/* Selve rommet med bakgrunnsbilde */
+.escapeRoom4 {
+    width: 100%;
+    height: 100%;
+    background-image: url("bilder/bakgrunnsbildeRom4.png"); /*Bilde generert fra ChatGPT KI*/
+    background-size: cover; /* Fyller hele skjermen */
+    background-position: center; /* Sentrerer bildet */
+    background-repeat: no-repeat; /* Hindrer gjentakelse */
+    position: relative; 
+}
+
+/* Teksten som sier "Trykk på robotens munn" */
+.tvText {
+    color: white;
+    position: absolute;
+    width: 250px;
+    margin: 0;
+    top: 34%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    font-size: 25px;
+    z-index: 0; /* Gjør at teksten ligger foran bildet og ikke bak */
+    filter: drop-shadow(0 0 10px white); /* Lys glød på teksten */
+}
+
+/* Teksten som sier "HINTET DITT!" */
+.hintText {
+    color: white;
+    position: absolute;
+    top: 20%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    font-size: 25px;
+    z-index: 0;
+    filter: drop-shadow(0 0 10px white);
+}
+
+/* Når knappen får fokus via hintet */
+.knappRobothode:focus + .meldingRobothode {
+    opacity: 1;
+}
+
+.knappRobotmage:focus + .meldingRobotmage {
+    opacity: 1;
+}
+
+.knappRobotVenstreArm:focus + .meldingRobotVenstreArm {
+    opacity: 1;
+}
+
+/* Usynlig knapp i robotens munn */
+.knappRobothode {
+    position: absolute;
+    top: 53%;
+    left: 68.2%;
+    width: 40px;
+    height: 30px;
+    background: transparent; /* Gjør knappen usynlig */
+    border: none; /* Ingen kanter */
+    cursor: pointer; /* Muspekeren viser at det er noe å klikke på skjermen */
+    z-index: 2;
+}
+
+/* Meldingen som vises i snakkeboblen over hodet*/
+.meldingRobothode {
+    position: absolute;
+    top: 49%;
+    left: 76%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 150px;
+    background-image: url("bilder/snakkeBoble.png"); /*Bilde generert fra ChatGPT KI*/
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0; /* Starter som usynlig */
+    transition: opacity 0.3s ease; /* Fade inn effekt når teksten kommer fram */
+    z-index: 1;
+    color: black;
+    font-size: 16px;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+/* Usynlig knapp på robotens mage */
+.knappRobotmage {
+    position: absolute;
+    top: 73%;
+    left: 62.5%;
+    width: 50px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* Meldingen som vises i snakkeboblen ved magen */
+.meldingRobotmage {
+    position: absolute;
+    top: 68%;
+    left: 70%;
+    transform: translate(-50%, -50%); 
+    width: 200px;
+    height: 150px;
+    background-image: url("bilder/snakkeBoble.png"); /*Bilde generert fra ChatGPT KI*/
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+    color: black;
+    font-size: 16px;
+    text-align: center;
+    padding: 60px 20px;
+}
+
+/* Uynlig Knapp som er på venstre arm */
+.knappRobotVenstreArm {
+    position: absolute;
+    top: 80%;
+    left: 70%;
+    width: 40px;
+    height: 30px;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 2;
+}
+
+/* Meldingen som vises i snakkeboblen ved venstre arm */
+.meldingRobotVenstreArm {
+    position: absolute;
+    top: 77%;
+    left: 77%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 150px;
+    background-image: url("bilder/snakkeBoble.png"); /*Bilde generert fra ChatGPT KI*/
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+    color: black;
+    font-size: 16px;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+/* Knappen som er på harry potter boken */
+.harrypotterBokKnapp {
+    position: absolute;
+    top: 30%;
+    left: 9%;
+    width: 110px;
+    height: 100px;
+    background:transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 5;
+}
+
+/* boken som dukker opp når hintet er funnet */
+.popupBok {
+    position: fixed;
+    top: 0%;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.85);
+    opacity: 1;
+    display: none;
+    transition: opacity 0.3s ease;
+    z-index: 1;
+}
+
+/* bok bildet som dukker opp når spilleren finner svaret */
+.bokPopupBilde {
+    width: auto;
+    height: 125vh;
+    object-fit: contain; 
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+   
+/* teksten inni den åpne boken som viser gratulerer og pil */
+.bokPopupTekst {
+    width: 70%;
+    max-width: 800px; 
+    display: block;
+    margin: 40px auto 0;
+    color: black;
+    font-size: 24px;
+    line-height: 1.4;
+    text-align: center;
+    position: relative;
+    z-index: 5;
+}
+
+/* skjult avkrysningsboks som styrer om boken er åpen eller lukket */
+.bokCheckbox {
+    display: none;
+}
+
+/* når bok-checkboxen er huket av, vises pop-up-boken */
+.bokCheckbox:checked ~ .popupBok {
+    opacity: 1;
+    display: block;
+}
+
+/* Usynlig knapp som ligger over pilen og sender brukeren videre til neste rom */
+.nesteSideKnapp {
+    position: absolute;
+    top: 18.5%;
+    left: 66%;
+    width: 30px;
+    height: 15px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+}

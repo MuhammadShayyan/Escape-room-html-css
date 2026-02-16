@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hint: Klikk på PC-en'e</title>
+    <link rel="stylesheet" href="rom1.css">
+</head>
+
+<!-- Tuva, kandidatnummer 32, skrev denne siden -->
+
+<body>
+    <!-- En sideholder som inneholder bakgrunnsbilde i css filen -->
+    <div class="sideBeholder">
+
+        <div class="fluktRom1">
+
+            <!-- PC sjekkbox hvor sjekkboxen er skjult.  -->
+            <label for="apnePc" id="etikettApnePc"></label>
+            <input type="checkbox" id="apnePc">
+
+            <!-- Robot-trigger, skjult sjekkbox som gjør at man kan "klikke" ett sted på skjermen og at det viser 
+             ett nytt bilde -->
+            <label for="robotHjelpSjekk" id="robotHjelpEtikett"></label>
+            <input type="checkbox" id="robotHjelpSjekk">
+
+            <!-- Robot + Textbox
+             Roboten er laget med Canva AI hvor jeg ba den om å lage en snill robot som het Buddy -->
+            <div class="robotBeholder">
+                <img src="bilder/buddyHalfBody.png" id="robot">
+
+                <div id="tekstBoks">
+                    <p>Trenger du hjelp? Hvilken bokstav begynner Crimson på?</p>
+                </div>
+            </div>
+
+            <!-- Terminal som inneholder selve oppgaven man må løse for å forstå hvilken dør man skal gå inn i 
+            jeg har brukt span for å enkelt kunne style dem forskjellig da jeg ønsket at teksten skulle være annerledes 
+            noen steder --->
+            <div class="terminal">
+                <p>~/lab/root> <span id="terminalFargeHvit">sudo door_access_protocol --scan</span> <br><br>
+                    [OK] <span id="terminalFargeHvit">Booting legacy system v1.9.44</span> <br>
+                    [OK] <span id="terminalFargeHvit">Loading door_modules.so</span> <br><br>
+
+                    [INFO] <span id="terminalFargeHvit">Detected 3 active doors in basement sector:</span> <br><br>
+                    DOOR_A | status: UNVERIFIED <br>
+                    DOOR_B | status: UNVERIFIED <br>
+                    DOOR_C | status: UNVERIFIED <br><br>
+
+                    [INFO] <span id="terminalFargeHvit">Running validation sequence...</span> <br>
+                    <span id="terminalFargeHvit">-------------------------------------</span><br><br>
+
+                    <span id="terminalFargeHvit">>> Testing DOOR_A</span> <br>
+                    checksum: 12 4F 09 ERROR <br>
+                    reason: "Signal mismatch - door flagged as false entry." <br>
+                    status: <span id="terminalFargeHvit">REJECTED</span> <br><br>
+
+                    <span id="terminalFargeHvit">>> Testing DOOR_B</span> <br>
+                    checksum: 00 00 7A WARNING <br>
+                    reason: "Decoy path. Last opened by intruder" <br>
+                    status: <span id="terminalFargeHvit">UNSAFE</span> <br><br>
+
+                    <span id="terminalFargeHvit">>> Testing DOOR_C</span> <br>
+                    checksum: FF 00 12 OK <br>
+                    reason: "Matches archived master-access pattern" <br>
+                    status: <span id="terminalFargeHvit">VALID</span> <br><br>
+
+                    <span id="terminalFargeHvit">-------------------------------------</span><br>
+                    [last_operator_note.txt]<br>
+                    Use the door that follows the <span id="terminalFargeRod">CRIMSON</span> protocol.
+                </p>
+            </div>
+
+            <!-- Bokstaven C som lenke til neste html side og resten av escape rommet-->
+            <a href="rom2.html" class="neonC">C</a>
+
+            <!-- B med hover-bilde av Alexander som viser at det er feil dør. Bildet er funnet her: 
+             https://no.linkedin.com/in/asundlihardig/no
+             og er stylet med Canva. -->
+            <div class="bildeHolder neonBHolder">
+                <span class="neonB">B</span>
+                <img src="bilder/alexander.png" alt="hoverBildeB" class="hoverBilde">
+            </div>
+
+            <!-- R med hover-bilde av Terje som viser at det er feil dør. Bildet er funnet her: 
+             https://www.kristiania.no/om-kristiania/ansatte/school-of-economics-innovation-and-technology/school-eit-faglig/terje-idland/
+             Bildet er deretter stylet og redigert med Canva. -->
+            <div class="bildeHolder neonRHolder">
+                <span class="neonR">R</span>
+                <img src="bilder/terje.png" alt="hoverBildeR" class="hoverBilde">
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,238 @@
+/* Oliver, kandidatnummer 342 skrev denne siden */
+
+
+/* - FARGER - */
+:root {
+    --bakgrunnFarge: #0d141c;
+    --panelFarge: #1a2733;
+    --tekstLys: #e7f1ff;
+    --neon: #3aff9c;
+    --robotFarge: #4c5f72;
+    --robotMork: #2e3945;
+}
+
+/* - GENERELT - */
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--bakgrunnFarge);
+    font-family: "Courier New", monospace;
+    color: var(--tekstLys);
+}
+
+a {
+    text-decoration: none;
+    color: var(--tekstLys);
+}
+
+/* TOP BAR */
+header.toppMeny {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: var(--panelFarge);
+    border-bottom: 2px solid var(--robotMork);
+    padding: 8px 0;
+}
+
+.logoTittel {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.navigasjonMeny {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.navigasjonMeny a:hover {
+    color: var(--neon);
+}
+
+/* HOVEDINNHOLD */
+.hovedInnhold {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px;
+    text-align: center;
+}
+
+.startKnapp {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 2px solid var(--neon);
+    margin-top: 16px;
+    transition: 0.3s;
+    font-size: 0.95rem;
+}
+
+.startKnapp:hover {
+    background: var(--neon);
+    color: var(--bakgrunnFarge);
+}
+
+/*  ROBOT - KI'en viste meg hvordan jeg kunne lage en robot med css,
+    men den var veldig simpel så jeg måtte selv sette på f.eks. ører,
+    hals, overkropp, munn og sirkelen på antennen.*/
+.robotSeksjon {
+    margin: 20px 0;
+}
+
+.robotFigur {
+    width: 160px;
+    margin: 30px auto;
+    position: relative;
+}
+
+/* Antenne + sirkel */
+.robotAntenne {
+    width: 8px;
+    height: 32px;
+    background: var(--robotFarge);
+    margin: 0 auto;
+}
+
+.robotSirkel {
+    width: 20px;
+    height: 20px;
+    background: var(--neon);
+    border-radius: 50%;
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Hode */
+.robotHode {
+    width: 130px;
+    height: 80px;
+    background: var(--robotFarge);
+    margin: 8px auto;
+    position: relative;
+    border-radius: 6px;
+}
+
+/* Ører */
+.robotOyre {
+    width: 24px;
+    height: 40px;
+    background: var(--robotFarge);
+    position: absolute;
+    top: 20px;
+}
+.venstreOyre { left: -28px; }
+.hoyreOyre  { right: -28px; }
+
+/* Øyne */
+.robotOye {
+    width: 22px;
+    height: 22px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 24px;
+}
+.venstreOye { left: 22px; }
+.hoyreOye  { right: 22px; }
+
+/* Pupill-animasjon */
+.pupill {
+    width: 12px;
+    height: 12px;
+    background: black;
+    border-radius: 50%;
+    display: block;
+    margin: auto;
+    margin-top: 5px;
+    animation: blink 3s infinite;
+}
+
+@keyframes blink {
+50% { transform: translateY(2px); }
+}
+
+/* Munn */
+.robotMunn {
+    width: 50px;
+    height: 12px;
+    background: white;
+    border: 2px solid var(--robotMork);
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+/* Hals + kropp */
+.halsDel {
+    width: 40px;
+    height: 6px;
+    background: var(--robotMork);
+    margin: 2px auto;
+}
+
+.robotKropp {
+    width: 130px;
+    height: 73px;
+    background: var(--robotFarge);
+    margin: 0 auto;
+}
+
+/* MISSION-KORT / BOKSER */
+.oppdragOversikt {
+    margin-top: 40px;
+}
+
+.oppdragTittel {
+    margin-bottom: 12px;
+    color: var(--neon);
+    font-size: 1rem;
+}
+
+.oppdragBeholder {
+    display: flex;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+}
+
+.oppdragKort {
+    background: var(--panelFarge);
+    border: 2px solid var(--robotMork);
+    padding: 12px 8px;
+    width: 120px;
+    text-align: center;
+    transition: 0.3s;
+    white-space: normal;
+}
+
+.oppdragKort:hover {
+    transform: translateY(-4px);
+    background: var(--robotFarge);
+}
+
+/* BILDER - lik høyde og sentrert */
+.romBilde {
+    width: 100%;
+    height: 90px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+}
+
+/* FOOTER */
+footer.bunnMeny {
+    text-align: center;
+    padding: 8px 0;
+    font-size: 0.85rem;
+    background: var(--panelFarge);
+    border-top: 2px solid var(--robotMork);
+}

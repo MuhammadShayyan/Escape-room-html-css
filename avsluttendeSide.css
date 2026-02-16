@@ -1,0 +1,142 @@
+/* Izzeddin, kandidatnummer 449 skrev denne siden */
+
+/* tilpasse bakgrunn på skjermen og gir svart bakgrunn */
+body {
+    margin: 0;
+    background-color: black;
+}
+
+/* denne tilpaser at bakgrunnen skal se ut om den skal, og at alt er sentrert riktig inne */
+.hovedContainer {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* denne legge inn bilde som er ønsket som bakgrunn og legger inn url for bildet her - gjøres fordi det viser kompetanse i å legge inn url i CSS og HTML */
+.bildeContainer {
+    position: relative;
+    background-image: url(bilder/bakgrunnsBildeAvslutning.png); /*Laget av Canva KI*/
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16/9; /* lagt til for stabil posisjonering */
+}
+
+/* tilpasser gratulasjonsmeldingen for å ha vunnet spillet. legger inn alt av utseende og plassering */
+/* forståelse rundt oppsettet til meldingen og riktig bruk av :target er gjort delvis med AI */
+.gratulasjon {
+    position: absolute;
+    top: 50%; 
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    width: 500px;
+    height: 200px;
+    background-image: url(bilder/konfetti.gif); /*Bilde funnet her: https://giphy.com/gifs/stoppelkaters-rain-confetti-raalte-lPoOHG39XAlV4it61H*/
+    background-size: cover;
+    background-position: center;
+    background-color: white;
+    border: 3px solid black;
+    border-radius: 20px;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* ved hjelp av target så viser gratulasjonsmeldingen på skjermen etter å trykke på riktig knapp */
+.gratulasjon:target {
+    display: flex;
+}
+
+/* tilpaser skriften inne i gratulajonsmeldingen */
+.gratulasjon h1 {
+    color: black;
+    font-size: 3em;
+    text-align: center;
+}
+
+/* her legger jeg inn info om hver knapp som er felles mellom dem */
+/* oppsettet med alle knapper og tilpasningen ble gjort delvis ved hjelp av AI */
+.knapp1, .knapp2, .knapp3, .knapp4, .knapp5, .knapp6 {
+    position: absolute;
+    width: 2.2%; /* skalerer proporsjonalt */
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    top: 47%; /* gjort responsivt */
+    cursor: pointer;
+}
+
+/* det som ikke er felles er plasseringen fra venstre, så jeg legger inn her hver og en sin */
+/* oppsettet med alle knapper og tilpasningen ble gjort delvis ved hjelp av AI */
+.knapp1 { left: 42.8%; }
+.knapp2 { left: 45.5%; }
+.knapp3 { left: 48.2%; }
+.knapp4 { left: 50.7%; } 
+.knapp5 { left: 53.5%; }
+.knapp6 { left: 55.9%; }
+
+/* her legger jeg inn roboten og tilpasser hintet og tekstene*/
+.robot {
+    position: absolute;
+    left: 15%;
+    bottom: 0%;
+    z-index: 10;
+    max-width: 18%;
+}
+
+/* posisjonere roboten med bredde og relativ posisjon ifht robot klassen */
+.robotBilde {
+    position: relative;
+    width: 100%;
+    height: auto;
+}
+
+/* plasseringen oh posisjonereingen til boblen */
+.snakkeBoble {
+    position: absolute;
+    bottom: 15%;
+    left: 10%;
+}
+
+/* bredden og høyden på selve boblen */
+.hintBoble {
+   width: 99%;
+   height: auto;
+   display: block;
+}
+
+/* tilpasse hvor og hvordan teksten skal ligge */
+.hintTekst {
+    position: absolute;
+    top: 44%;
+    left: 45%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 11;
+}
+
+/* tilpasser skriften som størrelse osv */
+.hintTekst p {
+    color: black;
+    font-weight: bold;
+    margin: 3px 0;
+    line-height: 1.3;
+   
+}
+
+/* bruker inline-block for å endre flagget fra (skrift) til noe som kan hovres med transform: scale(); */
+#norskFlagg {
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+/* legger inn hover effekt for flagget med glødende rød bakgrunn for ekstra hint */
+#norskFlagg:hover {
+    transform: scale(5);
+    filter: drop-shadow(0 0 5px red); /* gir glødende effekt når flagget hovres*/
+}

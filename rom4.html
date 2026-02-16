@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room 4</title>
+    <link rel="stylesheet" href="rom4.css">
+</head>
+
+<!-- Shayyan, kandidatnummer 333 skrev denne siden -->
+
+<body>
+    <div class="pageContainerRom4"> <!-- Hovedcontainer som fyller hele skjermen -->
+        <div class="escapeRoom4"> <!-- Container for selve rommet -->
+
+            <h2 class="hintText">HINTET DITT!</h2> <!-- Tekst der det står "HINTET DITT!" -->
+            <h3 class="tvText">Trykk på robotens munn!</h3> <!-- Instruksjon som forteller brukeren hva de skal gjøre -->
+
+            <div class="robotContainerRom4"> <!-- Container rundt robotknappen og hintet -->
+
+                <!-- Knapp for munnen til roboten -->
+                <button class="knappRobothode" aria-label="Trykk på robotens munn"></button> 
+                <div class="meldingRobothode">FEIL! prøv å trykke på magen min</div>
+               
+                <!-- Knapp for robotmagen -->
+                <button class="knappRobotmage" aria-label="Trykk på robotens mage"></button>
+                <div class="meldingRobotmage">
+                    <p class="mageIntro">Oops, feil igjen, prøv venstre hånden min</p>
+                </div>
+ 
+                <!-- Knapp for høyre armen til roboten -->
+                <button class="knappRobotVenstreArm" aria-label="Trykk på robotens venstre arm"></button>
+                <div class="meldingRobotVenstreArm">
+                    <p class="venstreArmTekst">HINTET DITT ER! TOG SPOR 9 ¾</p>
+                </div> 
+            
+                <!-- skjult ceckbox som styrer om harry potter er åpen eller lukket -->
+                <input type="checkbox" id="bokToggle" class="bokCheckbox"> 
+
+                <!-- klikkområde over harry potter som "trykker" på checkboxen og åpner boken -->
+                <label for="bokToggle" class="harrypotterBokKnapp" aria-label="åpne harry potter boken"></label>
+
+                <!--pop-up som vises når boken er åpnet ( her fikk jeg hjelp av Ai til å holde boken åpent uansett som spilleren trykker rundt)-->
+                <div class="popupBok">
+                    <img src="bilder/bok.png" class="bokPopupBilde" alt="åpne boken"> <!---Bilde generet ved hjelp av ChatGPT KI-->
+                    <p class="bokPopupTekst">
+                        <br><br>
+                        GRATULERER DU FANT DEN GJEMTE NØKKELEN! <br><br>
+                        TRYKK PÅ PILEN FOR Å GÅ VIDERE TIL NESTE ROM ➜
+                    </p>
+                    
+                    <!-- Usynlig knapp over pilen som sender spilleren videre til neste rom (jeg fikk hjelp av KI for å lage denne knappen)-->
+                    <a href="avsluttendeSide.html" class="nesteSideKnapp" aria-label="gå til neste rom"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

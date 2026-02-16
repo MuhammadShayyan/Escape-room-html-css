@@ -1,0 +1,435 @@
+/* Lucas, kandidatnummer 349 skrev denne siden */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: url('bilder/bakgrunnsbildeRom2.jpg') center/cover no-repeat fixed; /*Bilde er generert med Canva AI*/
+    background-color: #4a5d6f;
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+    padding: 0;
+}
+
+input[type="checkbox"] {
+    display: none;
+}
+
+/* Maskinbeholder */ 
+.maskin {
+    background: linear-gradient(145deg, #8a9aa8, #6a7a88);
+    border: 3px solid #5a6a78;
+    border-radius: 0;
+    padding: 50px;
+    width: 500px;
+    min-height: 100vh;
+    box-shadow: 
+        15px 15px 30px rgba(0,0,0,0.3),
+        -5px -5px 20px rgba(255,255,255,0.1);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* Kontrollpanel */
+.kontrollPanel {
+    background: linear-gradient(145deg, #5a6a78, #4a5a68);
+    border: 2px solid #3a4a58;
+    border-radius: 8px;
+    padding: 30px;
+    box-shadow: inset 3px 3px 8px rgba(0,0,0,0.4);
+}
+
+.spakerRad {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.spakBeholder {
+    display: inline-block;
+    text-align: center;
+}
+
+/* Spaksymboler */
+.spakSymbol {
+    font-size: 24px;
+    color: #a0b0c0;
+    margin-bottom: 8px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Når strømmen er av, blir symbolene mørke */
+#strom:checked ~ .maskin .spakSymbol {
+    color: #3a4a58;
+    opacity: 0.3;
+}
+
+/* Spakbase */
+.spakBase {
+    width: 32px;
+    height: 80px;
+    background: linear-gradient(145deg, #3a4a58, #2a3a48);
+    border: 1px solid #1a2a38;
+    border-radius: 15px;
+    position: relative;
+    cursor: pointer;
+    box-shadow: inset 2px 2px 5px rgba(0,0,0,0.6);
+}
+
+/* Spakhåndtak */
+.spakHandtak {
+    width: 22px;
+    height: 35px;
+    background: linear-gradient(145deg, #ff5555, #dd3333);
+    border: 1px solid #cc2222;
+    border-radius: 10px;
+    position: absolute;
+    left: 5px;
+    top: 5px;
+    transition: all 0.3s ease;
+    box-shadow: 3px 3px 8px rgba(0,0,0,0.5);
+}
+
+.spakHandtak::before {
+    content: '';
+    width: 26px;
+    height: 26px;
+    background: radial-gradient(circle at 30% 30%, #ff8888, #ff5555);
+    border: 1px solid #ee4444;
+    border-radius: 50%;
+    position: absolute;
+    top: -6px;
+    left: -2px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.4);
+    transition: all 0.3s ease;
+}
+
+/* Spak nedover (På) */
+input[type="checkbox"]:checked + label .spakHandtak {
+    top: 40px;
+    background: linear-gradient(145deg, #55ff55, #33dd33);
+    border-color: #22cc22;
+}
+
+input[type="checkbox"]:checked + label .spakHandtak::before {
+    background: radial-gradient(circle at 30% 30%, #88ff88, #55ff55);
+    border-color: #44ee44;
+}
+
+/* Når strømmen er av, blir spakene mørke */
+#strom:checked ~ .maskin .spakHandtak {
+    background: linear-gradient(145deg, #2a2a2a, #1a1a1a) !important;
+    border-color: #0a0a0a !important;
+}
+
+#strom:checked ~ .maskin .spakHandtak::before {
+    background: radial-gradient(circle at 30% 30%, #3a3a3a, #2a2a2a) !important;
+    border-color: #1a1a1a !important;
+}
+
+/* Instruksjonstekst */
+.instruksjon {
+    color: #a0b0c0;
+    font-size: 11px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    transition: all 0.3s ease;
+}
+
+/* Når strømmen er av, blir teksten mørkere */
+#strom:checked ~ .maskin .instruksjon {
+    color: #3a4a58;
+    opacity: 0.3;
+}
+
+/* Blå skjerm */
+.blaSkjerm {
+    width: 100%;
+    height: 250px;
+    background-image: url('bilder/buddyWholeBody.png'), linear-gradient(145deg, #2a4a6a, #1a3a5a); /*Bilde generert med Canva AI*/
+    background-size: 35%, cover;
+    background-position: center bottom, center;
+    background-repeat: no-repeat, no-repeat;
+    border: 3px solid #1a2a48;
+    border-radius: 8px;
+    margin-top: 30px;
+    box-shadow: 
+        inset 0 0 20px rgba(0, 100, 200, 0.3),
+        inset 3px 3px 8px rgba(0,0,0,0.4);
+}
+
+/* Når strømmen er av, blir skjermen mørk */
+#strom:checked ~ .maskin .blaSkjerm {
+    background: linear-gradient(145deg, #1a1a1a, #0a0a0a);
+    box-shadow: inset 3px 3px 8px rgba(0,0,0,0.6);
+    background-image: none;
+}
+
+/* Tekstboble */
+.tekstBoble {
+    position: absolute;
+    top: 350px;
+    left: 520px;
+    background: #ffffff;
+    border: 3px solid #2a2a2a;
+    border-radius: 15px;
+    padding: 15px 20px;
+    width: 400px;
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #2a2a2a;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+/* Snakkeboble-peker */
+.tekstBoble::before {
+    content: '';
+    position: absolute;
+    left: -20px;
+    top: 30px;
+    width: 0;
+    height: 0;
+    border-top: 15px solid transparent;
+    border-bottom: 15px solid transparent;
+    border-right: 20px solid #2a2a2a;
+}
+
+.tekstBoble::after {
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: 32px;
+    width: 0;
+    height: 0;
+    border-top: 13px solid transparent;
+    border-bottom: 13px solid transparent;
+    border-right: 17px solid #ffffff;
+}
+
+.tekstBoble p {
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Når strømmen er av, forsvinner tekstboblen */
+#strom:checked ~ .maskin .tekstBoble {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Hintboble (kommer etter 30 sekunder) */
+.hintBoble {
+    position: absolute;
+    top: 450px;
+    left: 520px;
+    background: #ffffcc;
+    border: 2px solid #ccaa00;
+    border-radius: 10px;
+    padding: 10px 15px;
+    width: 200px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #333333;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    animation: visHint 0.5s ease 30s forwards;
+}
+
+/* Animasjon for å vise hintboble etter 30 sekunder */
+@keyframes visHint {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Hintboble-peker */
+.hintBoble::before {
+    content: '';
+    position: absolute;
+    left: -16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 16px solid #ccaa00;
+}
+
+.hintBoble::after {
+    content: '';
+    position: absolute;
+    left: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-right: 13px solid #ffffcc;
+}
+
+.hintBoble p {
+    margin: 0;
+    line-height: 1.3;
+}
+
+/* Når strømmen er av, forsvinner hintboblen */
+#strom:checked ~ .maskin .hintBoble {
+    opacity: 0;
+    pointer-events: none;
+    animation: none;
+}
+
+/* Strømsystembeholder */
+.stromSystem {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 150px;
+}
+
+/* Strømuttak */
+.uttak {
+    position: absolute;
+    bottom: 10px;
+    right: 30px;
+    width: 50px;
+    height: 70px;
+    background: linear-gradient(145deg, #5a6a78, #4a5a68);
+    border: 3px solid #3a4a58;
+    border-radius: 8px;
+    box-shadow: 
+        5px 5px 15px rgba(0,0,0,0.4),
+        inset 0 0 0 2px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.uttakHull {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.hull {
+    width: 12px;
+    height: 12px;
+    background: #1a1a1a;
+    border: 1px solid #0a0a0a;
+    border-radius: 50%;
+    box-shadow: inset 2px 2px 4px #000;
+}
+
+/* Strømkontakt */
+.kontaktBeholder {
+    position: absolute;
+    bottom: 13px;
+    right: 33px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.4s ease;
+}
+
+.kontakt {
+    width: 44px;
+    height: 64px;
+    background: linear-gradient(145deg, #3a3a3a, #2a2a2a);
+    border: 2px solid #1a1a1a;
+    border-radius: 8px;
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 10px;
+}
+
+.pinne {
+    width: 8px;
+    height: 20px;
+    background: linear-gradient(145deg, #9a9a9a, #7a7a7a);
+    border: 1px solid #6a6a6a;
+    border-radius: 2px;
+    box-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+/* Når strømmen er av, blir kontakten trukket ned */
+#strom:checked ~ .maskin .kontaktBeholder {
+    bottom: 75px;
+}
+
+/* Utgangsdør (vises kun når maskinen er av) */
+.utgangsDor {
+    position: fixed;
+    top: 50%;
+    right: 100px;
+    transform: translateY(-50%);
+    width: 200px;
+    height: 350px;
+    background: linear-gradient(145deg, #4a5a4a, #3a4a3a);
+    border: 4px solid #2a3a2a;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 
+        5px 5px 20px rgba(0,0,0,0.5),
+        inset 0 0 10px rgba(0,200,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+/* Dørtekst */
+.dorTekst {
+    color: #88ff88;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(136,255,136,0.8);
+    letter-spacing: 2px;
+}
+
+/* Når strømmen er av, vises utgangsdøren */
+#strom:checked ~ .maskin .utgangsDor {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Hover-effekt på døren */
+.utgangsDor:hover {
+    background: linear-gradient(145deg, #5a6a5a, #4a5a4a);
+    box-shadow: 
+        5px 5px 25px rgba(0,0,0,0.6),
+        inset 0 0 15px rgba(0,255,0,0.3);
+}
+
+.utgangsDor:hover .dorTekst {
+    color: #aaffaa;
+    text-shadow: 0 0 15px rgba(170,255,170,1);
+}
